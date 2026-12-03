@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('architecture');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head-row">
+          <div class="section-head" style="margin-bottom: 0;">
+            <span class="eyebrow">ARCHITECTURE · LIVE COMPONENT TELEMETRY</span>
+            <h1>Hardware Devices &rarr; Integration Service &rarr; Platform &rarr; Database &rarr; Dashboard</h1>
+            <p class="section-desc">
+              Click any architecture component below to inspect its live backend status, metrics, and responsibilities.
+            </p>
+          </div>
+          <div class="arch-toggle-group">
+            <button type="button" class="filter-chip active" data-arch-view="interactive">Interactive Live Flow</button>
+            <button type="button" class="filter-chip" data-arch-view="doc">Guide Diagram</button>
+          </div>
+        </div>
+
+        <div class="arch-explainer" id="arch-interactive-view">
+          <div class="arch-flow-grid">
+            <div class="arch-col">
+              <div class="arch-col-title">1. HARDWARE ADAPTERS</div>
+              <button type="button" class="arch-node active" data-node="mantra">
+                <strong>Mantra Adapter</strong>
+                <span id="arch-status-mantra">Loading…</span>
+              </button>
+              <button type="button" class="arch-node" data-node="hikvision">
+                <strong>Hikvision ISAPI Adapter</strong>
+                <span id="arch-status-hikvision">Loading…</span>
+              </button>
+            </div>
+
+            <div class="arch-flow-track" aria-hidden="true">
+              <span class="flow-label-top">Events ↑</span>
+              <div class="flow-line"><span class="flow-dot flow-dot-amber"></span><span class="flow-dot flow-dot-blue"></span></div>
+              <span class="flow-label-bot">Sync ↓</span>
+            </div>
+
+            <div class="arch-col">
+              <div class="arch-col-title">2. INTEGRATION SERVICE</div>
+              <button type="button" class="arch-node arch-node-blue" data-node="integration">
+                <strong>Event Processing &amp; Queue</strong>
+                <span id="arch-status-integration">Loading…</span>
+              </button>
+              <button type="button" class="arch-node" data-node="sync">
+                <strong>Worker Synchronization</strong>
+                <span id="arch-status-sync">Loading…</span>
+              </button>
+            </div>
+
+            <div class="arch-flow-track" aria-hidden="true">
+              <span class="flow-label-top">Persist ↑</span>
+              <div class="flow-line"><span class="flow-dot flow-dot-amber"></span><span class="flow-dot flow-dot-blue"></span></div>
+              <span class="flow-label-bot">Rules ↓</span>
+            </div>
+
+            <div class="arch-col">
+              <div class="arch-col-title">3. PLATFORM &amp; DB</div>
+              <button type="button" class="arch-node" data-node="risk_engine">
+                <strong>Risk Engine &amp; Peak Mode</strong>
+                <span id="arch-status-risk_engine">Loading…</span>
+              </button>
+              <button type="button" class="arch-node" data-node="database">
+                <strong>SQLite / PostgreSQL DB</strong>
+                <span id="arch-status-database">Loading…</span>
+              </button>
+            </div>
+
+            <div class="arch-flow-track" aria-hidden="true">
+              <span class="flow-label-top">WS Live ↑</span>
+              <div class="flow-line"><span class="flow-dot flow-dot-amber"></span></div>
+              <span class="flow-label-bot">Commands ↓</span>
+            </div>
+
+            <div class="arch-col">
+              <div class="arch-col-title">4. CONSOLE</div>
+              <button type="button" class="arch-node" data-node="dashboard">
+                <strong>Dashboard &amp; Alerts</strong>
+                <span id="arch-status-dashboard">Loading…</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="arch-detail-box" id="arch-node-detail"></div>
+        </div>
+
+        <div class="arch-stage arch-doc-stage" id="arch-doc-view" style="display: none;">
+          <img src="assets/architecture.png" alt="MVP architecture · 2 vendor lanes, 1 integration service" class="arch-doc-img" />
+          <p class="muted" style="margin-top: 0.75rem;">MVP architecture · 2 vendor lanes, 1 integration service</p>
+        </div>
+
+        <div class="sub-section-block">
+          <div class="block-label">DEVICE INTEGRATION CONTRACT &amp; ENDPOINTS</div>
+          <div class="hub-tabs" role="tablist">
+            <button type="button" class="hub-tab active" data-int-tab="contract">Adapter Contract</button>
+            <button type="button" class="hub-tab" data-int-tab="event">Common Event Format</button>
+            <button type="button" class="hub-tab" data-int-tab="hikvision">Hikvision ISAPI</button>
+            <button type="button" class="hub-tab" data-int-tab="mantra">Mantra Adapter</button>
+            <button type="button" class="hub-tab" data-int-tab="service">Integration Service</button>
+          </div>
+
+          <div class="int-panel active" id="int-contract"><div class="panel"><div class="table-wrap"><table class="industrial-table" id="adapter-table"></table></div></div></div>
+          <div class="int-panel" id="int-event"><div class="panel"><pre class="code-block" id="common-event-code"></pre></div></div>
+          <div class="int-panel" id="int-hikvision"><div class="panel"><div class="table-wrap"><table class="industrial-table" id="isapi-table"></table></div></div></div>
+          <div class="int-panel" id="int-mantra"><div class="panel"><ol class="ordered-cards" id="mantra-steps"></ol></div></div>
+          <div class="int-panel" id="int-service"><div class="panel"><ul class="bullet-list" id="integration-service-list"></ul></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('architecture');</script>
+  <script src="data/datasets.js"></script>
+  <script src="js/pages/architecture.js"></script>
+</body>
+</html>

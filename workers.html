@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workers · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('workers');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">WORKER ENROLMENT · DPDP ACT 2023 CONSENT &amp; RISK FLAGS</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Worker Management &amp; Device Sync</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary" id="open-csv-modal-btn">CSV Bulk Import</button>
+            <button type="button" class="btn btn-primary" id="open-add-worker-btn">+ Add Worker</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip-4" id="worker-stats-strip" style="margin-bottom: 1.25rem;"></div>
+
+        <div class="panel">
+          <div class="toolbar-row">
+            <div class="toolbar-actions" style="flex:1; min-width: 240px;">
+              <input type="search" id="worker-search" class="input-dark" placeholder="Search by ID, name, code, company, or role…" style="max-width: 340px;" />
+              <select id="worker-risk-filter" class="select-dark" style="max-width: 180px;">
+                <option value="all">All Risk Levels</option>
+                <option value="high_risk">High-Risk Roles</option>
+                <option value="flagged">Active Risk Flags</option>
+              </select>
+              <select id="worker-consent-filter" class="select-dark" style="max-width: 180px;">
+                <option value="all">All Consent Status</option>
+                <option value="consented">Consent Given</option>
+                <option value="missing">Consent Missing</option>
+              </select>
+            </div>
+            <span class="tag tag-slate" id="worker-count-badge">0 Workers</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="industrial-table" id="workers-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('workers');</script>
+  <script src="js/pages/workers.js"></script>
+</body>
+</html>

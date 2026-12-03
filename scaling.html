@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaling · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('scaling');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">DYNAMIC PLANT SCALING CALCULATOR · MVP EXAMPLE: 2,000 WORKERS / SHIFT</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Plant Throughput &amp; Lane Sizing Calculator</h1>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-scaling-btn">Reset to Guide Baseline (2,000)</button>
+        </div>
+
+        <!-- Calculator Inputs -->
+        <div class="panel panel-amber-border" style="margin-bottom: 1.25rem;">
+          <h3>Plant Arrival &amp; Screening Parameters</h3>
+          <div class="form-grid" style="margin-top: 0.75rem;">
+            <div class="field-group">
+              <label for="sc-workers">Total Workers per Shift</label>
+              <input type="number" id="sc-workers" class="input-dark" min="50" max="20000" step="50" value="2000" />
+            </div>
+            <div class="field-group">
+              <label for="sc-shifts">Number of Shifts / Day</label>
+              <input type="number" id="sc-shifts" class="input-dark" min="1" max="4" value="3" />
+            </div>
+            <div class="field-group">
+              <label for="sc-lanes">Available Screening Lanes</label>
+              <input type="number" id="sc-lanes" class="input-dark" min="1" max="30" value="8" />
+            </div>
+            <div class="field-group">
+              <label for="sc-time">Screening Time per Person (sec)</label>
+              <input type="number" id="sc-time" class="input-dark" min="2" max="20" step="0.5" value="6" />
+            </div>
+            <div class="field-group">
+              <label for="sc-risk">High-Risk / Flagged Workers (%)</label>
+              <input type="number" id="sc-risk" class="input-dark" min="0" max="100" value="15" />
+            </div>
+            <div class="field-group">
+              <label for="sc-sample">Peak Mode Random Sample (%)</label>
+              <input type="number" id="sc-sample" class="input-dark" min="0" max="100" value="25" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculated Outputs -->
+        <div class="kpi-strip-4" id="scaling-kpis" style="margin-bottom: 1.25rem;"></div>
+
+        <div class="panel" style="margin-bottom: 1.25rem;">
+          <h3>Normal Mode vs. Peak Mode Capacity (30-Min Arrival Window)</h3>
+          <div class="table-wrap" style="margin-top: 0.75rem;">
+            <table class="industrial-table" id="scaling-calc-table"></table>
+          </div>
+          <div class="scale-bars" id="scaling-bars"></div>
+        </div>
+
+        <div class="three-col-cards">
+          <article class="panel anim-card">
+            <span class="tag tag-amber">CONFIRMATION LANES</span>
+            <h3 style="margin-top: 0.65rem;" id="sc-confirm-title">2 Evidential Breathalysers</h3>
+            <p class="muted">1 certified evidential breathalyser for every 4 entry lanes, so a positive never blocks the queue.</p>
+          </article>
+
+          <article class="panel anim-card">
+            <span class="tag tag-amber">CALIBRATION LOAD</span>
+            <h3 style="margin-top: 0.65rem;" id="sc-cal-title">6,000 Tests/Day · 90% Alert</h3>
+            <p class="muted" id="sc-cal-desc">~750 tests/lane/day in Normal Mode. Platform warns at 90% of calibration interval (20,000 blows on Hikvision).</p>
+            <div class="gauge-wrap">
+              <div class="gauge-track"><div class="gauge-fill"></div></div>
+              <span class="gauge-label">90% calibration alert threshold</span>
+            </div>
+          </article>
+
+          <article class="panel anim-card">
+            <span class="tag tag-green">FACE GALLERY</span>
+            <h3 style="margin-top: 0.65rem;" id="sc-gallery-title">2,000 Faces Fit on Every Lane</h3>
+            <p class="muted">Both terminals hold 20,000–50,000+ faces, so every lane holds the entire plant workforce.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('scaling');</script>
+  <script src="js/pages/scaling.js"></script>
+</body>
+</html>

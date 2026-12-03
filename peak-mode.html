@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peak Mode · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('peak-mode');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">PEAK MODE GOVERNANCE · DUAL APPROVAL &amp; AUTO-REVERT</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Peak Mode Control &amp; Lane Roles</h1>
+          </div>
+          <div class="toolbar-actions">
+            <span class="tag tag-slate" id="peak-status-badge">STATUS: NORMAL</span>
+            <span class="tag tag-blue" id="peak-timer-badge">No active timer</span>
+            <button type="button" class="btn btn-danger btn-sm" id="disable-peak-btn">Disable / Revert to Normal</button>
+          </div>
+        </div>
+
+        <div class="two-col-stack" style="margin-bottom: 1.25rem;">
+          <!-- Step 1: Supervisor Request Form -->
+          <div class="panel panel-amber-border">
+            <h3>1. Request Peak Mode (Supervisor)</h3>
+            <p class="muted" style="margin-bottom: 0.85rem;">Configure test vs. face-only lanes, random sampling %, and auto-revert duration.</p>
+            <form id="peak-request-form">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="pk-requester">Requested By (Supervisor)</label>
+                  <input type="text" id="pk-requester" class="input-dark" value="supervisor_a" required />
+                </div>
+                <div class="field-group">
+                  <label for="pk-test-lanes">Test Lanes Count</label>
+                  <input type="number" id="pk-test-lanes" class="input-dark" min="1" max="8" value="1" required />
+                </div>
+                <div class="field-group">
+                  <label for="pk-face-lanes">Face-Only Lanes Count</label>
+                  <input type="number" id="pk-face-lanes" class="input-dark" min="1" max="8" value="1" required />
+                </div>
+                <div class="field-group">
+                  <label for="pk-duration">Duration (Minutes)</label>
+                  <input type="number" id="pk-duration" class="input-dark" min="1" max="180" value="15" required />
+                </div>
+                <div class="field-group">
+                  <label for="pk-sample">Random Sample (%)</label>
+                  <input type="number" id="pk-sample" class="input-dark" min="0" max="100" value="25" required />
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Submit Peak Mode Request</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 2: Second-User Approval Panel -->
+          <div class="panel">
+            <h3>2. Second-User Approval &amp; Active Enforcement</h3>
+            <div id="peak-approval-box" style="margin-top: 0.65rem;"></div>
+
+            <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border);">
+              <h3 style="margin-bottom: 0.55rem;">Live Lane Role Assignments</h3>
+              <div class="lanes-visual" id="peak-lanes-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sampled / Protected Workers & Audit Log -->
+        <div class="two-col-stack" style="margin-bottom: 1.25rem;">
+          <div class="panel">
+            <h3>Mandatory Test Group (High-Risk, Flagged &amp; Random Sample)</h3>
+            <p class="muted" style="margin-bottom: 0.75rem;">These workers are blocked from <code>face_only</code> lanes and redirected to <code>test</code> lanes.</p>
+            <div id="peak-protected-summary"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Peak Mode &amp; System Audit Log</h3>
+                <p class="muted">Every request, approval, screen, and auto-revert is recorded.</p>
+              </div>
+              <input type="search" id="audit-search" class="input-dark" placeholder="Filter audit log…" style="max-width: 210px;" />
+            </div>
+            <div class="table-wrap" style="max-height: 270px; overflow-y: auto;">
+              <table class="industrial-table" id="peak-audit-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Data Model & Platform APIs from Developer Guide -->
+        <div class="two-col-stack">
+          <div class="panel">
+            <h3>Data Model (10 Core Tables)</h3>
+            <div class="schema-grid" id="schema-grid"></div>
+          </div>
+          <div class="panel">
+            <h3>Platform APIs (DPDP Act 2023 Compliant)</h3>
+            <div class="table-wrap">
+              <table class="industrial-table" id="platform-api-table"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('peak-mode');</script>
+  <script src="data/datasets.js"></script>
+  <script src="js/pages/peak-mode.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo &amp; Tests · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('demo-tests');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">FUNCTIONAL TESTING CONSOLE · SIMULATED HARDWARE VERIFICATION</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Automated Test Suite &amp; Demo Walkthrough</h1>
+          </div>
+          <div class="toolbar-actions">
+            <span class="sim-badge">SIMULATOR TEST RUNNER</span>
+            <button type="button" class="btn btn-primary" id="run-all-tests-btn">Run All 10 Tests</button>
+          </div>
+        </div>
+
+        <!-- 10 Test Cases Console -->
+        <div class="panel" style="margin-bottom: 1.25rem;">
+          <div class="panel-header">
+            <div>
+              <h3>10 Acceptance Test Scenarios</h3>
+              <p class="muted">Executes live backend assertions against the screening engine, deduplication, Peak Mode &amp; SQLite database.</p>
+            </div>
+            <span class="tag tag-amber" id="tc-summary-badge">0 / 10 Passed</span>
+          </div>
+          <div class="table-wrap">
+            <table class="industrial-table" id="tests-console-table"></table>
+          </div>
+        </div>
+
+        <!-- Test Execution History + Demo Script -->
+        <div class="two-col-stack" style="margin-bottom: 1.25rem;">
+          <div class="panel">
+            <h3>Persistent Test Execution History</h3>
+            <div class="table-wrap" style="max-height: 320px; overflow-y: auto; margin-top: 0.75rem;">
+              <table class="industrial-table" id="test-history-table"></table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>10-Minute Side-by-Side Demo Script</h3>
+            <div class="callout-box callout-warn" style="margin-top: 0.75rem;">
+              <strong>Controlled Alcohol Stimulus Only:</strong> Never anyone drinking—use alcohol-based mouthwash rinse or a vendor-confirmed safe sanitiser swab near the sensor.
+            </div>
+            <ol class="demo-steps" id="demo-steps"></ol>
+          </div>
+        </div>
+
+        <!-- Vendor Questions & Limitations -->
+        <div class="two-col-stack">
+          <div class="panel">
+            <h3>Questions for the Vendors (Ask on Day 0)</h3>
+            <div class="table-wrap" style="margin-top: 0.75rem;">
+              <table class="industrial-table" id="vendor-questions-table"></table>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Limitations to State Openly</h3>
+            <div class="limits-list" id="limitations-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('demo-tests');</script>
+  <script src="data/datasets.js"></script>
+  <script src="js/pages/demo-tests.js"></script>
+</body>
+</html>

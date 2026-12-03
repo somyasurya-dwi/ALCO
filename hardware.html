@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('hardware');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">HARDWARE &amp; LANE MANAGEMENT · MANTRA IPAS-AI &amp; HIKVISION MINMOE</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Screening Devices &amp; Calibration</h1>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary" id="refresh-all-devices-btn">Refresh All Status</button>
+            <button type="button" class="btn btn-primary" id="add-device-btn">+ Add Device</button>
+          </div>
+        </div>
+
+        <div class="callout-box" style="margin-bottom: 1.25rem;">
+          <strong>Hardware Mode Transparency:</strong> Devices without physical vendor LAN reachability or SDK credentials are clearly marked <code>SIMULATOR</code> and never falsely reported as physically connected. Switch integration mode to live ISAPI/SDK in <em>Edit Device</em> when physical terminals are on the LAN.
+        </div>
+
+        <!-- Managed Lane Devices (CRUD + Test Connection + Guard Overrides) -->
+        <div class="hardware-grid" id="managed-lanes-grid" style="margin-bottom: 1.5rem;"></div>
+
+        <!-- Reference Hardware Spec Comparison & Ownership from Guide -->
+        <div class="section-head" style="margin-top: 1rem;">
+          <span class="eyebrow">VENDOR REFERENCE SPECIFICATIONS</span>
+          <h2>Published Hardware Comparison &amp; Responsibility Split</h2>
+        </div>
+        <div class="hardware-grid" id="hardware-cards"></div>
+
+        <div class="split-panel">
+          <div class="split-head">
+            <h3>Who Does What</h3>
+            <span class="tag tag-amber">Vendor vs. Dreamwave</span>
+          </div>
+          <div class="table-wrap">
+            <table class="industrial-table" id="responsibility-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('hardware');</script>
+  <script src="data/datasets.js"></script>
+  <script src="js/pages/hardware.js"></script>
+</body>
+</html>

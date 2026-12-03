@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Plan · MVP 1 Alcohol Screening Lane</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <script src="js/chrome.js"></script>
+  <script>renderIndustrialChrome('build-plan');</script>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="toolbar-row">
+          <div>
+            <span class="eyebrow">10-WORKING-DAY SPRINT TRACKER · PERSISTENT IN SQLITE</span>
+            <h1 style="margin:0; font-size: clamp(1.45rem, 2.4vw, 2rem);">Interactive 10-Day Build Plan</h1>
+          </div>
+          <div class="role-filters" id="role-filters">
+            <button type="button" class="filter-chip active" data-role="all">All Tracks</button>
+            <button type="button" class="filter-chip" data-role="Dev A">Dev A: Adapters</button>
+            <button type="button" class="filter-chip" data-role="Dev B">Dev B: Platform</button>
+            <button type="button" class="filter-chip" data-role="Dev C">Dev C: Dashboard</button>
+            <button type="button" class="filter-chip" data-role="Vendor">Vendor &amp; Ops</button>
+          </div>
+        </div>
+
+        <!-- Progress Summary -->
+        <div class="panel panel-amber-border" style="margin-bottom: 1.25rem;">
+          <div class="toolbar-row" style="margin-bottom: 0.6rem;">
+            <div>
+              <h3 id="bp-progress-title">Overall Sprint Progress: 0%</h3>
+              <p class="muted" id="bp-progress-sub">0 completed · 0 in progress · 0 total tasks</p>
+            </div>
+            <span class="tag tag-amber" id="bp-pct-pill">0%</span>
+          </div>
+          <div class="progress-shell">
+            <div class="progress-fill" id="bp-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="industrial-table" id="build-plan-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>renderIndustrialFooter('build-plan');</script>
+  <script src="js/pages/build-plan.js"></script>
+</body>
+</html>

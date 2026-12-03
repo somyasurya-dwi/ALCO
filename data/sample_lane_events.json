@@ -1,0 +1,108 @@
+{
+  "description": "Sample operational records matching the MVP 1 schema (illustrative demo records based on the guide's common event format and 2-lane demo setup).",
+  "lanes": [
+    {
+      "id": "GATE1-L01",
+      "gate": "Gate 1 (Main Plant)",
+      "vendor": "mantra",
+      "model": "Mantra IPAS-AI",
+      "device_ip": "10.14.2.101",
+      "role": "test",
+      "online": true,
+      "last_calibration": "2026-11-15",
+      "blow_count": 4120,
+      "calibration_limit": null
+    },
+    {
+      "id": "GATE1-L03",
+      "gate": "Gate 1 (Main Plant)",
+      "vendor": "hikvision",
+      "model": "Hikvision DS-K1T673 + DS-KAB673-A",
+      "device_ip": "10.14.2.103",
+      "role": "test",
+      "online": true,
+      "last_calibration": "2026-11-20",
+      "blow_count": 18240,
+      "calibration_limit": 20000
+    }
+  ],
+  "workers": [
+    {
+      "id": "C-104233",
+      "name": "Rajesh Nayak",
+      "employee_code": "CON-4233",
+      "contractor_firm": "Kalinga Erectors Pvt Ltd",
+      "role": "Crane Rigger",
+      "high_risk_role": true,
+      "consent_given": true,
+      "active": true
+    },
+    {
+      "id": "E-20814",
+      "name": "Suresh Mohanty",
+      "employee_code": "EMP-20814",
+      "contractor_firm": "Plant Operations",
+      "role": "Shift Technician",
+      "high_risk_role": false,
+      "consent_given": true,
+      "active": true
+    },
+    {
+      "id": "C-109881",
+      "name": "Bikram Das",
+      "employee_code": "CON-9881",
+      "contractor_firm": "Odisha Logistics Co",
+      "role": "Forklift Operator",
+      "high_risk_role": true,
+      "consent_given": true,
+      "active": true
+    }
+  ],
+  "entry_events": [
+    {
+      "lane_id": "GATE1-L03",
+      "vendor": "hikvision",
+      "device_event_id": "81234",
+      "time": "2026-12-10T05:58:41+05:30",
+      "person_id": "C-104233",
+      "face_match": true,
+      "alcohol_tested": true,
+      "alcohol_value": 0.0,
+      "alcohol_unit": "mg/L",
+      "device_decision": "PASS",
+      "snapshot_ref": "s3://lanes/GATE1-L03/81234.jpg",
+      "mode": "test",
+      "risk_reason": "high_risk_role"
+    },
+    {
+      "lane_id": "GATE1-L01",
+      "vendor": "mantra",
+      "device_event_id": "M-44019",
+      "time": "2026-12-10T05:59:04+05:30",
+      "person_id": "E-20814",
+      "face_match": true,
+      "alcohol_tested": false,
+      "alcohol_value": null,
+      "alcohol_unit": "mg/L",
+      "device_decision": "PASS",
+      "snapshot_ref": "s3://lanes/GATE1-L01/M-44019.jpg",
+      "mode": "face_only",
+      "risk_reason": "none"
+    },
+    {
+      "lane_id": "GATE1-L03",
+      "vendor": "hikvision",
+      "device_event_id": "81235",
+      "time": "2026-12-10T05:59:19+05:30",
+      "person_id": "C-109881",
+      "face_match": true,
+      "alcohol_tested": true,
+      "alcohol_value": 0.142,
+      "alcohol_unit": "mg/L",
+      "device_decision": "HOLD",
+      "snapshot_ref": "s3://lanes/GATE1-L03/81235.jpg",
+      "mode": "test",
+      "risk_reason": "high_risk_role"
+    }
+  ]
+}
